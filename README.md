@@ -1,14 +1,24 @@
-# Circular-Segment Quadrature Rules (QR, QS, and QR*)
+# Circular-Segment Quadrature Rules ($Q_R$, $Q_S$, and $Q_R^*$)
 
-Reference implementations and benchmark datasets accompanying the manuscript:  
+Reference implementations and benchmark datasets accompanying the manuscript:
 **"Circular-segment quadrature rules based on the three-point circumcircle"**  
 *Authors: Md. Abdur Rahman, Md. Sindid Safwanur Kouly, Dr. Mostak Ahmed*
 
 ## Repository Contents
-- `qr_quadrature.py`: Zero-dependency IEEE 754 double-precision Python implementation of single-panel and composite $Q_R$, simplified algebraic $Q_S$, Richardson-extrapolated $Q_R^*$, and equal-cost classical Newton–Cotes rules.
-- `circular_quadrature_30digit.wl` & `circular_quadrature_30digit.nb`: 30-digit arbitrary-precision Wolfram Mathematica implementation including Lemma 1 graph-validity checks, Maclaurin series evaluation for small curvature ($t < 1/4$), and convergence order analysis.
-- `Supplementary Material - 100-Function Quadrature Benchmark.pdf`: Complete benchmark dataset and family-wise performance summary across 100 test integrands.
+
+* **`circular_segment_quadrature_anm.py`**: Arbitrary-precision (`mpmath`, 35 decimal digits) Python implementation of single-panel and composite $Q_R$, simplified algebraic $Q_S$, Richardson-extrapolated $Q_R^*$, and comparison rules (Trapezoidal, Simpson's 1/3 & 3/8, Boole, Weddle, Gregory, Not-a-knot Cubic Spline, GL2, and Romberg). Reproduces Tables 1–8, B1, and C1.
+* **`circular_segment_quadrature_anm.wl`**: 30-digit arbitrary-precision Wolfram Mathematica script (tested on Mathematica 11.3+) implementing the same rules, Lemma 1 graph-validity safeguards, small-curvature Maclaurin series ($t < 1/4$), and all numerical tables.
+* **`full_120_benchmark.csv`**: Complete benchmark dataset containing exact values and absolute errors across all 120 test integrands ($N = 12$ panels, 25 nodes).
 
 ## Usage
-- **Python:** Run `python qr_quadrature.py`
-- **Mathematica:** Open `circular_quadrature_30digit.nb` and press `Shift + Enter` to evaluate all cells.
+
+* **Python:**
+  ```bash
+  pip install mpmath
+  python circular_segment_quadrature_anm.py
+  ```
+* **Mathematica:**
+  Open `circular_segment_quadrature_anm.wl` in Wolfram Mathematica and press **Shift + Enter** (or run from a notebook):
+  ```mathematica
+  Get["circular_segment_quadrature_anm.wl"]
+  ```
