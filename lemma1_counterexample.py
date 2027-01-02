@@ -1,15 +1,33 @@
 import math
 
-def main():
-    angles_deg = [-80.0, -35.0, 10.0]
-    pts = [(math.cos(math.radians(a)), math.sin(math.radians(a))) for a in angles_deg]
-    for a, (x, y) in zip(angles_deg, pts):
-        print(f"theta = {a:+5.1f} deg -> (x, y) = ({x:.6f}, {y:.6f})")
 
-    # Since theta spans from -80 to +10 crossing 0 deg (vertical tangent at x=1),
-    # the arc is NOT a single-valued graph y = g(x) over the panel.
-    print("Note: The circular arc crosses theta = 0 deg (x = 1, vertical tangent), "
-          "so it is multi-valued as a function of x.")
+def lemma1_check(x0, y0, x1, y1, x2, y2):
+    h = 0.5 * (x2 - x0)
+    D = y0 - 2.0 * y1 + y2
+    if D == 0.0:
+        return True, 0.0, 0.0
+    sigma_D = 1.0 if D > 0.0 else -1.0
+    d_min = min(sigma_D * (y0 - y1), sigma_D * (y2 - y1))
+    lhs = D * D
+    rhs = 2.0 * (h * h + d_min * d_min)
+    return lhs <= rhs, lhs, rhs
+
+
+def main():
+    a_deg, b_deg = math.radians(-80.0), math.radians(10.0)
+    x0, y0 = math.cos(a_deg), math.sin(a_deg)
+    x2, y2 = math.cos(b_deg), math.sin(b_deg)
+    x1 = 0.5 * (x0 + x2)
+    span = max(0.0, 1.0 - x1 * x1)
+    y1 = math.sqrt(span)
+
+    ok, lhs, rhs = lemma1_check(x0, y0, x1, y1, x2, y2)
+    print(
+        f"x-midpoint check: (x0,y0)=({x0:.4f},{y0:.4f}), "
+        f"(x1,y1)=({x1:.4f},{y1:.4f}), (x2,y2)=({x2:.4f},{y2:.4f})"
+    )
+    print(f"Lemma 1 satisfied: {ok} | D^2={lhs:.6f} vs 2*(h^2+d_min^2)={rhs:.6f}")
+
 
 if __name__ == "__main__":
     main()
