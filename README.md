@@ -14,7 +14,7 @@ Reference implementations, verification scripts, and benchmark datasets accompan
 
 * `noise_study.py`: Noise sensitivity study on the circular arch (300 trials, seed `12345`, $\sigma = 0.5, 5, 20\text{ mm}$).
 * `weights_grid.py`: Numerical verification on the 81,225-point ($285 \times 285$) grid and $\delta_0$ bounds.
-* `interior_term.py`: High-precision numerical integration of the $C_R$ error term for $e^{\cos x}$ on $[0, \pi]$.
+* `interior_term.py`: High-precision numerical integration of the $C_R$ error term for $e^{\cos x}$ on $[0, 2\pi]$.
 * `orders_120.py`: Observed convergence orders at $N = 32 \to 64$ (sample subset verifying fourth-order convergence).
 * `lambda_checks.py`: Error-constant checks across coordinate scaling factors $\lambda = 0.5, 1.0, 2.0, 3.0$.
 * `lemma1_counterexample.py`: Unit-circle $-80^\circ / +10^\circ$ counterexample demonstrating the vertical-tangent multi-valuedness.
